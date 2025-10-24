@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Registration Hackathon</title>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+   
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      background-color: #ff4d4f;
+      border-radius: 6px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #555;
+      font-weight: 500;
+    }
+
+   
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      max-width: 480px;
+      flex: 1;
+      text-align: left;
+    }
+
+    .hero-text h1 {
+      font-size: 44px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero-text p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background-color: #ff4d4f;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .hero-img img {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 12px;
+    }
+
+    .about {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .about-text {
+      max-width: 460px;
+    }
+
+    .about h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .about p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .about-date {
+      display: flex;
+      align-items: center;
+      background: #fff4f4;
+      border-radius: 12px;
+      padding: 15px 20px;
+      gap: 14px;
+    }
+
+    .date-box {
+      background: white;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .date-box h3 {
+      color: #ff4d4f;
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .date-box span {
+      font-size: 14px;
+      color: #777;
+    }
+
+    .date-info {
+      font-size: 15px;
+    }
+
+  
+    .details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #ffffff;
+      padding: 60px 80px;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .details-left {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .details-left h2 {
+      font-size: 26px;
+      color: #222;
+      margin-bottom: 20px;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      background-color: #fff5f5;
+      border: 1px solid #ffd6d6;
+      border-radius: 10px;
+      padding: 10px 15px;
+      margin-bottom: 14px;
+      width: 100%;
+      max-width: 300px;
+      transition: transform 0.2s ease;
+    }
+
+    .detail-item:hover {
+      transform: translateX(5px);
+    }
+
+    .icon {
+      background-color: #ff4d4f;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-right: 10px;
+    }
+
+    .details-right {
+      flex: 1;
+      text-align: center;
+    }
+
+    .details-right img {
+      max-width: 340px;
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+ 
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #f9f9f9;
+      color: #777;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      header {
+        padding: 20px 30px;
+      }
+
+      .hero, .about, .details {
+        padding: 40px 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero, .about, .details {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 32px;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .about-date {
+        justify-content: center;
+      }
+
+      .details-left h2 {
+        text-align: center;
+      }
+
+      .detail-item {
+        margin: 10px auto;
+      }
+
+      .details-right img {
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 15px 20px;
+        flex-direction: column;
+      }
+
+      .hero-text h1 {
+        font-size: 26px;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+
+      .about-date {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .date-box h3 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-icon"></div>
+      <h3>EVENT</h3>
+    </div>
+    <nav>
+      <a href="#">About</a>
+      <a href="#">FAQ</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Event Registration<br>Hackathon</h1>
+      <p>Sign up to our event and celebrate the art of technology with us.</p>
+      <a href="#" class="btn">Register Now</a>
+    </div>
+    <div class="hero-img">
+      <img src="/unnamed.jpg" alt="Person working on laptop">
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-text">
+      <h2>About Event</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+    <div class="about-date">
+      <div class="date-box">
+        <h3>23</h3>
+        <span>April</span>
+      </div>
+      <div class="date-info">
+        <strong>April 23, 2024</strong><br>
+        10:00 AM - 9:00 PM
+      </div>
+    </div>
+  </section>
+
+  <section class="details">
+    <div class="details-left">
+      <h2>Event Details</h2>
+      <div class="detail-item"><div class="icon">🗓</div><span>Schedule</span></div>
+      <div class="detail-item"><div class="icon">🎙</div><span>Speakers</span></div>
+      <div class="detail-item"><div class="icon">🧰</div><span>Workshops</span></div>
+      <div class="detail-item"><div class="icon">🏆</div><span>Prizes</span></div>
+    </div>
+    <div class="details-right">
+      <img src="/Capture.PNG" alt="Event Image">
+    </div>
+  </section>
+
+  <footer>
+    © 2024 Hackathon Event. All Rights Reserved.
+  </footer>
+</body>
+</html>
